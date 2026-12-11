@@ -1,0 +1,6 @@
+{
+  "name": "Larkspur Pizzeria & Café",
+  "description": "Family-friendly pizza, pasta, Italian favorites, and Friday night Minnesota Walleye Fish Fry in Larkspur, Colorado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
