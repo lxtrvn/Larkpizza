@@ -1,6 +1,8 @@
 'use client';
 
+import Image from 'next/image';
 import { ArrowLeft, ExternalLink, MapPin, Phone, Truck } from 'lucide-react';
+import larkspurLogoImg from '@/src/assets/original/larkspur_logo.png';
 import { DOORDASH_NEIGHBORHOODS, RESTAURANT_INFO } from '@/lib/restaurant-data';
 
 interface DeliveryViewProps {
@@ -12,6 +14,16 @@ export default function DeliveryView({ onGoToMenu }: DeliveryViewProps) {
     <div className="max-w-3xl mx-auto space-y-8">
       <div className="bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl p-6 sm:p-10 space-y-8">
         <div className="text-center space-y-3 max-w-xl mx-auto">
+          <div className="flex justify-center pb-1">
+            <Image
+              src={larkspurLogoImg}
+              alt="Larkspur Pizzeria & Café official logo"
+              width={132}
+              height={101}
+              referrerPolicy="no-referrer"
+              className="h-20 w-auto object-contain"
+            />
+          </div>
           <p className="text-xs font-semibold text-[#1e7f43]">
             Take Out &amp; Delivery
           </p>

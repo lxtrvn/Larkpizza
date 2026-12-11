@@ -12,9 +12,11 @@ import {
   UtensilsCrossed,
   Wine,
 } from 'lucide-react';
-import heroPizzaImg from '@/src/assets/images/hero_artisan_pizza_1796983131828.jpg';
-import walleyeFryImg from '@/src/assets/images/friday_walleye_fry_1796983131220.jpg';
-import pastaSpreadImg from '@/src/assets/images/pasta_italian_spread_1796983131864.jpg';
+import pizzaBoxImg from '@/src/assets/original/pizza_box.jpg';
+import walleyeDinnerImg from '@/src/assets/original/walleye_dinner.jpg';
+import ownersImg from '@/src/assets/original/owners_matthew_heather.jpg';
+import calzoneImg from '@/src/assets/original/calzone.jpg';
+import wineBottlesImg from '@/src/assets/original/wine_bottles.jpg';
 import {
   DOORDASH_NEIGHBORHOODS,
   NavTab,
@@ -68,16 +70,16 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
           </div>
         </div>
 
-        {/* Hero Food Photograph */}
+        {/* Hero Original Pizza Photograph */}
         <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[340px] lg:min-h-full rounded-2xl overflow-hidden bg-[#f7f7f5] border border-[#e5e5e0]">
           <Image
-            src={heroPizzaImg}
-            alt="Specialty pizza served at Larkspur Pizzeria and Café"
+            src={pizzaBoxImg}
+            alt="Freshly baked pizza from Larkspur Pizzeria and Café"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 42vw"
             referrerPolicy="no-referrer"
-            className="object-cover"
+            className="object-cover object-center"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-5 text-white">
             <p className="text-sm font-semibold tracking-tight">
@@ -196,9 +198,9 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Featured Friday Walleye Card */}
           <div className="lg:col-span-6 bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl overflow-hidden flex flex-col">
-            <div className="relative h-56 sm:h-64 w-full bg-[#eaeae4]">
+            <div className="relative h-60 sm:h-72 w-full bg-[#eaeae4]">
               <Image
-                src={walleyeFryImg}
+                src={walleyeDinnerImg}
                 alt="Red Lake Minnesota Walleye Fish Fry Dinner at Larkspur Pizzeria"
                 fill
                 sizes="(max-width: 1024px) 100vw, 48vw"
@@ -233,76 +235,100 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             </div>
           </div>
 
-          {/* Right Stacked Cards */}
+          {/* Right Stacked Cards with Original Calzone & Wine Photos */}
           <div className="lg:col-span-6 grid grid-cols-1 gap-6">
-            <div className="bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#1e7f43]">
-                  <UtensilsCrossed className="w-4 h-4" />
-                  <span>18&quot; · 14&quot; · 10&quot; &amp; Gluten Free</span>
-                </div>
-                <h3 className="font-display text-xl font-bold text-[#111111]">
-                  Specialty &amp; Create Your Own Pizza
-                </h3>
-                <p className="text-sm text-[#555555] leading-relaxed">
-                  From Mama Mia, Prime Time Philly Cheesesteak, and Pesto
-                  Chicken to Margherita, Gluten Free crust, and hearty
-                  calzones baked to order.
-                </p>
+            <div className="bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+              <div className="sm:col-span-5 relative min-h-[180px] bg-[#eaeae4]">
+                <Image
+                  src={calzoneImg}
+                  alt="Baked calzone served with marinara at Larkspur Pizzeria"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 20vw"
+                  referrerPolicy="no-referrer"
+                  className="object-cover"
+                />
               </div>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu')}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e7f43] hover:underline cursor-pointer"
-                >
-                  <span>View Pizza &amp; Calzones</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              <div className="sm:col-span-7 p-6 flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#1e7f43]">
+                    <UtensilsCrossed className="w-4 h-4" />
+                    <span>18&quot; · 14&quot; · 10&quot; &amp; Gluten Free</span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[#111111]">
+                    Specialty &amp; Create Your Own Pizza
+                  </h3>
+                  <p className="text-sm text-[#555555] leading-relaxed">
+                    From Mama Mia, Prime Time Philly Cheesesteak, and Pesto
+                    Chicken to Margherita, Gluten Free crust, and golden
+                    calzones.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('menu')}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e7f43] hover:underline cursor-pointer"
+                  >
+                    <span>View Pizza &amp; Calzones</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div className="bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#1e7f43]">
-                  <Wine className="w-4 h-4" />
-                  <span>Pasta · Sandwiches · Beer &amp; Wine</span>
-                </div>
-                <h3 className="font-display text-xl font-bold text-[#111111]">
-                  Italian Favorites, Drinks &amp; Desserts
-                </h3>
-                <p className="text-sm text-[#555555] leading-relaxed">
-                  Homemade Yukon Gold Gnocchi, Five-Layer Meat Lasagna, Italian
-                  Style Sandwiches, fresh salads, S&apos;mores Calzones, craft
-                  draft beer, and red &amp; white wines.
-                </p>
+            <div className="bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+              <div className="sm:col-span-5 relative min-h-[180px] bg-[#eaeae4]">
+                <Image
+                  src={wineBottlesImg}
+                  alt="Torrigiani Chianti and Colterris Malbec wine selection at Larkspur Pizzeria"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 20vw"
+                  referrerPolicy="no-referrer"
+                  className="object-cover"
+                />
               </div>
-              <div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('menu')}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e7f43] hover:underline cursor-pointer"
-                >
-                  <span>See Pasta, Beer &amp; Wine Lists</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+              <div className="sm:col-span-7 p-6 flex flex-col justify-between space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#1e7f43]">
+                    <Wine className="w-4 h-4" />
+                    <span>Pasta · Sandwiches · Beer &amp; Wine</span>
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-[#111111]">
+                    Italian Favorites, Drinks &amp; Desserts
+                  </h3>
+                  <p className="text-sm text-[#555555] leading-relaxed">
+                    Homemade Gnocchi, Five-Layer Meat Lasagna, Italian Style
+                    Sandwiches, salads, craft draft beer, and red &amp; white
+                    wines.
+                  </p>
+                </div>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('menu')}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1e7f43] hover:underline cursor-pointer"
+                  >
+                    <span>See Pasta, Beer &amp; Wine Lists</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Owners' Welcome Section */}
+      {/* Owners' Welcome Section with Original Owners Photo */}
       <section className="bg-[#f7f7f5] border border-[#e5e5e0] rounded-2xl p-6 sm:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 relative aspect-[4/3] rounded-xl overflow-hidden bg-[#eaeae4]">
             <Image
-              src={pastaSpreadImg}
-              alt="Homemade gnocchi and garlic bread at Larkspur Pizzeria and Café"
+              src={ownersImg}
+              alt="Matthew and Heather Brooks of Larkspur Pizzeria and Café"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               referrerPolicy="no-referrer"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
 

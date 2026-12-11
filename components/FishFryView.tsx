@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import { Calendar, ExternalLink, Phone } from 'lucide-react';
-import walleyeFryImg from '@/src/assets/images/friday_walleye_fry_1796983131220.jpg';
+import walleyeDinnerImg from '@/src/assets/original/walleye_dinner.jpg';
 import { RESTAURANT_INFO, WALLEYE_OPTIONS } from '@/lib/restaurant-data';
 
 interface FishFryViewProps {
@@ -65,8 +65,8 @@ export default function FishFryView({ onViewHours }: FishFryViewProps) {
 
           <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-[#eaeae4]">
             <Image
-              src={walleyeFryImg}
-              alt="Walleye Dinner with mashed potatoes, wild rice, lemon wedges, and homemade tartar sauce"
+              src={walleyeDinnerImg}
+              alt="Walleye Dinner with green beans, wild rice, lemon, and homemade tartar sauce"
               fill
               sizes="(max-width: 1024px) 100vw, 42vw"
               referrerPolicy="no-referrer"
