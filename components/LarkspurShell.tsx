@@ -33,13 +33,30 @@ const NAV_ITEMS: { id: NavTab; label: string; mobileLabel: string }[] = [
 
 export default function LarkspurShell() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
+  const [hasNavigated, setHasNavigated] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavigate = (tab: NavTab) => {
+    setHasNavigated(true);
     setActiveTab(tab);
     setMobileMenuOpen(false);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const renderActiveView = () => {
+    switch (activeTab) {
+      case 'home':
+        return <HomeView onNavigate={handleNavigate} />;
+      case 'menu':
+        return <MenuView />;
+      case 'friday_fish_fry':
+        return <FishFryView onViewHours={() => handleNavigate('reservations')} />;
+      case 'order':
+        return <DeliveryView onGoToMenu={() => handleNavigate('menu')} />;
+      case 'reservations':
+        return <HoursContactView />;
     }
   };
 
@@ -158,25 +175,21 @@ export default function LarkspurShell() {
 
       {/* Main Content Area */}
       <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-          >
-            {activeTab === 'home' && <HomeView onNavigate={handleNavigate} />}
-            {activeTab === 'menu' && <MenuView />}
-            {activeTab === 'friday_fish_fry' && (
-              <FishFryView onViewHours={() => handleNavigate('reservations')} />
-            )}
-            {activeTab === 'order' && (
-              <DeliveryView onGoToMenu={() => handleNavigate('menu')} />
-            )}
-            {activeTab === 'reservations' && <HoursContactView />}
-          </motion.div>
-        </AnimatePresence>
+        {hasNavigated ? (
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {renderActiveView()}
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          <div>{renderActiveView()}</div>
+        )}
       </main>
 
       {/* Footer */}

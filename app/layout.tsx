@@ -40,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${plusJakarta.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${plusJakarta.variable}`} suppressHydrationWarning>
       <body
         className="bg-white text-[#111111] font-sans antialiased selection:bg-[#1e7f43]/15 selection:text-[#111111]"
         suppressHydrationWarning
